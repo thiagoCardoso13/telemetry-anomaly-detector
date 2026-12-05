@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query
 
-from tad.pipeline.kafka_io import Topics, make_consumer, topics_from_env
+from tad.pipeline.kafka_io import Topics, ensure_topics, make_consumer, topics_from_env
 from tad.pipeline.store import EventStore
 
 log = logging.getLogger("tad.sink")
@@ -101,4 +101,6 @@ def create_app(store: EventStore | None = None, consumer: SinkConsumer | None = 
 
 def app_from_env() -> FastAPI:
     store = EventStore(os.environ.get("TAD_DB", "events.db"))
-    return create_app(store, SinkConsumer(store, topics_from_env()))
+    topics = topics_from_env()
+    ensure_topics(topics)
+    return create_app(store, SinkConsumer(store, topics))

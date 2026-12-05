@@ -23,6 +23,7 @@ from tad.frames import Frame, InvalidFrame
 from tad.pipeline.kafka_io import (
     Topics,
     configure_logging,
+    ensure_topics,
     make_consumer,
     make_producer,
     stop_on_signals,
@@ -148,10 +149,12 @@ def main() -> None:
     configure_logging()
     stop = threading.Event()
     stop_on_signals(stop)
+    topics = topics_from_env()
+    ensure_topics(topics)
     service = DetectorService(
         default_calibration(),
         default_params(),
-        topics_from_env(),
+        topics,
         make_consumer(GROUP),
         make_producer(),
     )

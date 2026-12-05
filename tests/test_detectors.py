@@ -114,3 +114,16 @@ def test_a_gap_in_the_frames_restarts_the_twin_instead_of_guessing(calibration, 
     for f in frames[1100:1700]:  # 100 frames lost
         detector.update(f)
     assert detector.gaps == 1
+
+
+def test_explain_trace_agrees_with_the_streaming_detector(calibration, params):
+    from tad.explain import trace
+
+    anomaly = Anomaly("spike", "tank_pressure", 1500, 1502, 10.0)
+    run = generate_run(4700, anomalies=(anomaly,))
+    t = trace(run, "tank_pressure", calibration, params.cusum_slack)
+    flagged = {int(i) for i in (abs(t.z) > params.spike_k).nonzero()[0]}
+    events = [e for e in run_detector(run, calibration, params) if e.channel == "tank_pressure"]
+    spike_starts = {e.start for e in events if "spike" in e.detectors}
+    assert flagged & set(range(1500, 1504))
+    assert spike_starts & set(range(1500, 1504))
