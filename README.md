@@ -9,7 +9,7 @@ how well it does against labelled ground truth**.
 
 ![Dashboard demo: replay of a synthetic run, an injected stuck sensor, and the digital twin](docs/demo.gif)
 
-**Live demo:** _link after deploy_ · runs the same detector code in-process, on synthetic data.
+**Live demo:** https://telemetry-anomaly-detector.streamlit.app/ · runs the same detector code in-process, on synthetic data.
 
 ## Result
 
