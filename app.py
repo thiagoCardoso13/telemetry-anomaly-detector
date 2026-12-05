@@ -129,7 +129,7 @@ with st.sidebar:
         duration = st.slider("Duration (samples)", 1, 500, DURATION[kind], key=f"duration_{kind}")
         magnitude = 0.0
         if kind != "stuck":
-            magnitude = st.slider("Size (x noise sigma)", 2.0, 14.0, 6.0, step=0.5)
+            magnitude = st.slider("Size (x noise sigma)", 2.0, 14.0, 8.0, step=0.5)
         sign = st.radio("Direction", [1, -1], format_func=lambda s: "up" if s > 0 else "down")
         injected = (kind, channel, start, start + duration, magnitude, sign)
 
