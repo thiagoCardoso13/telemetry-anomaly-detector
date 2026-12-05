@@ -121,7 +121,9 @@ with st.sidebar:
     seed = st.number_input("Seed", 0, 99_999, 9000, help="Same seed, same run.")
     injected = None
     if mode == "Inject one anomaly":
-        kind = st.selectbox("Type", ANOMALY_KINDS, format_func=lambda k: f"{k} - {HELP[k]}")
+        kind = st.selectbox(
+            "Type", ANOMALY_KINDS, format_func=lambda k: f"{k} - {HELP[k]}", key="kind"
+        )
         channel = st.selectbox("Channel", CHANNEL_NAMES)
         start = st.slider("Start (sample)", 400, 3500, 1500, step=50)
         duration = st.slider("Duration (samples)", 1, 500, DURATION[kind], key=f"duration_{kind}")
