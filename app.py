@@ -149,7 +149,7 @@ with tab_run:
     )
     for name in CHANNEL_NAMES:
         st.markdown(f"**{name.replace('_', ' ')}** ({CHANNELS[CHANNEL_NAMES.index(name)].unit})")
-        st.altair_chart(channel_chart(run, events, name, upto), use_container_width=True)
+        st.altair_chart(channel_chart(run, events, name, upto), width="stretch")
     rows = []
     for a in run.anomalies:
         hit = [
@@ -169,7 +169,7 @@ with tab_run:
             }
         )
     st.subheader("Labelled anomalies vs. detections")
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     stray = report.false_events
     st.caption(f"Events that match no labelled anomaly in this run: {stray}.")
 
@@ -221,9 +221,9 @@ down and up around samples 1800 and 2600.
         .encode(y="y:Q")
     )
     st.markdown("**Measurement and digital twin**")
-    st.altair_chart(top, use_container_width=True)
+    st.altair_chart(top, width="stretch")
     st.markdown("**Whitened residual** (in sigmas)")
-    st.altair_chart(bottom + limit, use_container_width=True)
+    st.altair_chart(bottom + limit, width="stretch")
     st.caption("Dashed lines: the spike threshold. The twin follows the throttle, not the noise.")
 
 with tab_eval:
@@ -246,7 +246,7 @@ with tab_eval:
                     y=alt.Y("method:N", sort=None, title=None),
                 )
                 .properties(height=170),
-                use_container_width=True,
+                width="stretch",
             )
     else:
         st.info("Run scripts/final_test.py to generate the evaluation.")
