@@ -103,3 +103,14 @@ def test_frames_must_arrive_in_order_for_the_right_bench(calibration, params):
 def test_params_json_round_trip():
     p = Params(spike_k=7.0)
     assert Params.from_json(p.to_json()) == p
+
+
+def test_a_gap_in_the_frames_restarts_the_twin_instead_of_guessing(calibration, params):
+    run = generate_run(4600, anomalies=())
+    detector = BenchDetector("bench-1", calibration, params)
+    frames = list(frames_from_run(run))
+    for f in frames[:1000]:
+        detector.update(f)
+    for f in frames[1100:1700]:  # 100 frames lost
+        detector.update(f)
+    assert detector.gaps == 1

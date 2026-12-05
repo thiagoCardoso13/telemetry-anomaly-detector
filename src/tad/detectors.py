@@ -135,6 +135,7 @@ class BenchDetector:
         self.params = params or Params()
         self._state = {name: _ChannelState() for name in CHANNEL_NAMES}
         self.last_t = -1
+        self.gaps = 0
 
     def update(self, frame: Frame) -> list[Event]:
         """Consume one frame; return events opened or closed by it."""
@@ -142,8 +143,13 @@ class BenchDetector:
             raise ValueError(f"frame for {frame.bench} sent to detector of {self.bench}")
         if frame.t <= self.last_t:
             raise ValueError(f"frame t={frame.t} is not after t={self.last_t}")
-        self.last_t = frame.t
         out: list[Event] = []
+        if self.last_t >= 0 and frame.t != self.last_t + 1:
+            # frames are missing: the twin cannot be advanced across the gap, so start over
+            out.extend(self.flush())
+            self._state = {name: _ChannelState() for name in CHANNEL_NAMES}
+            self.gaps += 1
+        self.last_t = frame.t
         for name in CHANNEL_NAMES:
             out.extend(self._update_channel(name, frame))
         return out

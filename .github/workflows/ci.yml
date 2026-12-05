@@ -13,3 +13,21 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: pytest -q
+
+  integration:
+    # The pipeline tests need a real Kafka broker.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: docker compose up -d --wait kafka
+      - run: pytest -q tests/pipeline
+        env:
+          KAFKA_BOOTSTRAP: localhost:9094
+      - if: failure()
+        run: docker compose logs kafka | tail -50
