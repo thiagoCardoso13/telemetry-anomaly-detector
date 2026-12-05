@@ -124,7 +124,7 @@ with st.sidebar:
         kind = st.selectbox("Type", ANOMALY_KINDS, format_func=lambda k: f"{k} - {HELP[k]}")
         channel = st.selectbox("Channel", CHANNEL_NAMES)
         start = st.slider("Start (sample)", 400, 3500, 1500, step=50)
-        duration = st.slider("Duration (samples)", 1, 500, DURATION[kind])
+        duration = st.slider("Duration (samples)", 1, 500, DURATION[kind], key=f"duration_{kind}")
         magnitude = 0.0
         if kind != "stuck":
             magnitude = st.slider("Size (x noise sigma)", 2.0, 14.0, 6.0, step=0.5)
